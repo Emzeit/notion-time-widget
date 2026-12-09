@@ -29,7 +29,7 @@ input[type=color]{width:38px;padding:3px;cursor:pointer}
 .scale{display:flex;justify-content:space-between;margin-top:9px;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
 .foot{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-top:14px;color:var(--fg);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
 @media(max-width:460px){.widget{padding:12px 12px 12px 40px}.controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin-bottom:7px}.color-control{gap:4px;font-size:11px}input[type=color]{width:30px;height:28px;padding:2px}select{width:100%;max-width:none;height:30px;padding:0 6px;font-size:11px}.top{flex-direction:column;gap:8px}.label{margin-bottom:4px}#date{font-size:19px;font-weight:700}#time{font-size:30px}.track{gap:4px;margin-top:14px}.cell{height:14px}}
-.widget.compact-controls .controls{gap:4px;margin-bottom:10px}.widget.compact-controls .color-control{gap:4px;font-size:10px}.widget.compact-controls input[type=color]{width:30px;height:28px;padding:2px}.widget.compact-controls select{height:30px;padding:0 6px;font-size:11px}.widget.narrow .controls{margin-bottom:7px}.widget.narrow .label{margin-bottom:4px}.widget.narrow #date{font-size:19px;font-weight:700}.widget.narrow #time{font-size:clamp(20px,7vw,26px)}.widget.tiny #date{font-size:17px;font-weight:700}.widget.tiny #time{font-size:24px}.widget.tiny .scale,.widget.tiny .foot{font-size:9px}.widget.tiny .label{font-size:10px}
+.widget.compact-controls .controls{gap:4px;margin-bottom:10px}.widget.compact-controls .color-control{gap:4px;font-size:10px}.widget.compact-controls input[type=color]{width:30px;height:28px;padding:2px}.widget.compact-controls select{height:30px;padding:0 6px;font-size:11px}.widget.narrow .controls{margin-bottom:7px}.widget.narrow .label{margin-bottom:4px}.widget.narrow .top{flex-direction:row;align-items:flex-start;gap:8px}.widget.narrow #time{align-self:flex-start;margin-top:10px;margin-right:8px;font-size:clamp(20px,7vw,26px)}.widget.very-narrow .top{flex-direction:row;align-items:flex-start;gap:6px}.widget.very-narrow #date{font-size:14px}.widget.very-narrow #time{margin-top:10px;margin-right:8px;font-size:clamp(16px,6vw,20px)}.widget.narrow #date{font-size:19px;font-weight:700}.widget.narrow #time{font-size:clamp(20px,7vw,26px)}.widget.tiny #date{font-size:17px;font-weight:700}.widget.tiny #time{font-size:24px}.widget.tiny .scale,.widget.tiny .foot{font-size:9px}.widget.tiny .label{font-size:10px}
 @media(prefers-color-scheme:dark){:root{--bg:#252622;--fg:#f1f0eb;--muted:#aaa99f;--empty:#41433d}}
 </style>
 </head>
@@ -58,9 +58,9 @@ input[type=color]{width:38px;padding:3px;cursor:pointer}
   </div>
   <div class="top">
     <div><p class="label">오늘</p><div id="date">2026년 12월 9일 수요일</div></div>
-    <div id="time" aria-live="off">16:52:39</div>
+    <div id="time" aria-live="off">16:58:44</div>
   </div>
-  <div class="track" id="track" role="img" aria-label="하루 진행 70.3퍼센트">
+  <div class="track" id="track" role="img" aria-label="하루 진행 70.7퍼센트">
     <div class="cell"><div class="progress" id="p0" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p1" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p2" style="width: 100%;"></div></div>
@@ -69,13 +69,13 @@ input[type=color]{width:38px;padding:3px;cursor:pointer}
     <div class="cell"><div class="progress" id="p5" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p6" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p7" style="width: 100%;"></div></div>
-    <div class="cell"><div class="progress" id="p8" style="width: 43.875%;"></div></div>
+    <div class="cell"><div class="progress" id="p8" style="width: 48.9444%;"></div></div>
     <div class="cell"><div class="progress" id="p9" style="width: 0%;"></div></div>
     <div class="cell"><div class="progress" id="p10" style="width: 0%;"></div></div>
     <div class="cell"><div class="progress" id="p11" style="width: 0%;"></div></div>
   </div>
   <div class="scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-  <div class="foot"><button id="sizeToggle" type="button" aria-label="크기 조절 열기" aria-expanded="false">★</button><div class="size-popup" id="sizePopup"><input id="sizePicker" type="range" min="240" max="560" step="10" value="560" aria-label="위젯 너비 조절" style="--range-progress: 100%;"></div><span id="percent">70.3% 지남</span></div>
+  <div class="foot"><button id="sizeToggle" type="button" aria-label="크기 조절 열기" aria-expanded="false">★</button><div class="size-popup" id="sizePopup"><input id="sizePicker" type="range" min="240" max="560" step="10" value="560" aria-label="위젯 너비 조절" style="--range-progress: 100%;"></div><span id="percent">70.7% 지남</span></div>
 </main></div>
 <script>
 const zonePicker=document.getElementById('zonePicker');
@@ -115,13 +115,16 @@ const sizeToggle=document.getElementById('sizeToggle');
 sizeToggle.addEventListener('click',()=>{const open=sizePopup.classList.toggle('open');sizeToggle.setAttribute('aria-expanded',String(open));sizeToggle.setAttribute('aria-label',open?'크기 조절 닫기':'크기 조절 열기')});
 zonePicker.addEventListener('change',update);
 const widgetNode=document.querySelector(".widget");
-const resizeObserver=new ResizeObserver(entries=>{const narrow=entries[0].contentRect.width<=380;const changed=widgetNode.classList.contains("narrow")!==narrow;widgetNode.classList.toggle("narrow",narrow);if(changed)update()});
+const resizeObserver=new ResizeObserver(entries=>{const width=entries[0].contentRect.width;const narrow=width<=380;const veryNarrow=width<=310;const changed=widgetNode.classList.contains("narrow")!==narrow||widgetNode.classList.contains("very-narrow")!==veryNarrow;widgetNode.classList.toggle("narrow",narrow);widgetNode.classList.toggle("very-narrow",veryNarrow);if(changed)update()});
 resizeObserver.observe(widgetNode);
 update();
 setInterval(update,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
 window.addEventListener('focus',update);
 </script>
+
+
+
 
 
 
