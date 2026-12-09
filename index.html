@@ -9,7 +9,7 @@
 :root{color-scheme:light dark;--bg:#fbfaf7;--fg:#24231f;--muted:#85827b;--empty:#e9e6df;--fill:#72c8f4}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:transparent;color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.widget{width:min(100%,620px);padding:24px;border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:20px;background:var(--bg);box-shadow:0 8px 28px #0000000b}
+.widget{width:min(100%,460px);padding:16px;border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:20px;background:var(--bg);box-shadow:0 8px 28px #0000000b}
 .controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:20px}
 select,input[type=color]{height:34px;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);border-radius:9px;background:var(--bg);color:var(--fg)}
 select{max-width:min(70%,280px);padding:0 10px;font:inherit;font-size:13px}
@@ -18,13 +18,13 @@ input[type=color]{width:38px;padding:3px;cursor:pointer}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .label{margin:0 0 8px;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.08em}
 #date{font-size:clamp(17px,4vw,21px);font-weight:650;letter-spacing:-.03em}
-#time{font-variant-numeric:tabular-nums;font-size:clamp(30px,8vw,42px);font-weight:700;line-height:1;letter-spacing:-.05em}
+#time{font-variant-numeric:tabular-nums;font-size:clamp(26px,7vw,34px);font-weight:700;line-height:1;letter-spacing:-.05em}
 .track{display:flex;flex-wrap:nowrap;gap:7px;width:100%;margin-top:24px}
-.cell{flex:1 1 0;min-width:0;height:22px;overflow:hidden;border-radius:6px;background:var(--empty)}
+.cell{flex:1 1 0;min-width:0;height:16px;overflow:hidden;border-radius:6px;background:var(--empty)}
 .progress{width:0;height:100%;border-radius:inherit;background:var(--fill);transition:width .5s linear}
 .scale{display:flex;justify-content:space-between;margin-top:9px;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
-.foot{display:flex;justify-content:flex-end;margin-top:20px;color:var(--fg);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
-@media(max-width:420px){.widget{padding:18px}.track{gap:4px}.cell{height:18px}.controls{gap:6px;margin-bottom:16px}}
+.foot{display:flex;justify-content:flex-end;margin-top:14px;color:var(--fg);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.widget{padding:14px}.track{gap:4px}.cell{height:14px}.controls{gap:6px;margin-bottom:16px}}
 @media(prefers-color-scheme:dark){:root{--bg:#252622;--fg:#f1f0eb;--muted:#aaa99f;--empty:#41433d}}
 </style>
 </head>
@@ -52,9 +52,9 @@ input[type=color]{width:38px;padding:3px;cursor:pointer}
   </div>
   <div class="top">
     <div><p class="label">오늘</p><div id="date">2026년 12월 9일 수요일</div></div>
-    <div id="time" aria-live="off">16:14:24</div>
+    <div id="time" aria-live="off">16:22:33</div>
   </div>
-  <div class="track" id="track" role="img" aria-label="하루 진행 67.7퍼센트">
+  <div class="track" id="track" role="img" aria-label="하루 진행 68.2퍼센트">
     <div class="cell"><div class="progress" id="p0" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p1" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p2" style="width: 100%;"></div></div>
@@ -63,13 +63,13 @@ input[type=color]{width:38px;padding:3px;cursor:pointer}
     <div class="cell"><div class="progress" id="p5" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p6" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p7" style="width: 100%;"></div></div>
-    <div class="cell"><div class="progress" id="p8" style="width: 12%;"></div></div>
+    <div class="cell"><div class="progress" id="p8" style="width: 18.7917%;"></div></div>
     <div class="cell"><div class="progress" id="p9" style="width: 0%;"></div></div>
     <div class="cell"><div class="progress" id="p10" style="width: 0%;"></div></div>
     <div class="cell"><div class="progress" id="p11" style="width: 0%;"></div></div>
   </div>
   <div class="scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-  <div class="foot"><span id="percent">67.7% 지남</span></div>
+  <div class="foot"><span id="percent">68.2% 지남</span></div>
 </main>
 <script>
 const zonePicker=document.getElementById('zonePicker');
@@ -98,6 +98,7 @@ setInterval(update,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
 window.addEventListener('focus',update);
 </script>
+
 
 
 </body></html>
