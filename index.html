@@ -9,31 +9,33 @@
 :root{color-scheme:light dark;--bg:#fbfaf7;--fg:#24231f;--muted:#85827b;--empty:#e9e6df;--fill:#72c8f4}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:8px;background:transparent;color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.widget{width:min(100%,var(--widget-width,560px));padding:18px;border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:20px;background:var(--bg);box-shadow:0 8px 28px #0000000b}
+.shell{width:min(100%,560px);display:flex;flex-direction:column;align-items:flex-start}
+.widget{position:relative;width:min(100%,var(--widget-width,560px));padding:18px 18px 18px 44px;border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:20px;background:var(--bg);box-shadow:0 8px 28px #0000000b}
 .controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:20px}
 select,input[type=color]{height:34px;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);border-radius:9px;background:var(--bg);color:var(--fg)}
 select{max-width:min(70%,280px);min-width:0;padding:0 10px;font:inherit;font-size:13px}
 .color-control{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap}
-.size-control{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;white-space:nowrap}
-.size-control input{width:112px;accent-color:var(--fill)}
+
+.size-popup{display:none;flex:0 1 140px;min-width:44px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:10px;background:var(--bg)}.size-popup.open{display:flex;align-items:center}#sizePicker{appearance:none;width:100%;height:18px;margin:0;background:transparent;cursor:pointer}#percent{margin-left:auto;white-space:nowrap}#sizePicker::-webkit-slider-runnable-track{height:5px;border-radius:999px;background:linear-gradient(to right,var(--fill) 0%,var(--fill) var(--range-progress,100%),var(--empty) var(--range-progress,100%),var(--empty) 100%)}#sizePicker::-webkit-slider-thumb{appearance:none;width:15px;height:15px;margin-top:-5px;border:2px solid var(--muted);border-radius:50%;background:var(--bg);box-shadow:0 1px 3px #00000020}#sizePicker::-moz-range-track{height:5px;border-radius:999px;background:var(--empty)}#sizePicker::-moz-range-progress{height:5px;border-radius:999px;background:var(--fill)}#sizePicker::-moz-range-thumb{width:11px;height:11px;border:2px solid var(--muted);border-radius:50%;background:var(--bg)}#sizeToggle{display:grid;place-items:center;width:27px;height:27px;padding:0;border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:9px;background:var(--empty);color:var(--muted);font-size:16px;line-height:1;cursor:pointer}#sizeToggle:hover,#sizeToggle[aria-expanded="true"]{background:color-mix(in srgb,var(--fill) 28%,var(--empty));color:var(--fg)}
 
 input[type=color]{width:38px;padding:3px;cursor:pointer}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .label{margin:0 0 8px;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.08em}
-#date{font-size:clamp(17px,4vw,21px);font-weight:650;letter-spacing:-.03em}
-#time{font-variant-numeric:tabular-nums;font-size:clamp(26px,7vw,34px);font-weight:700;line-height:1;letter-spacing:-.05em}
+#date{font-size:clamp(17px,4vw,21px);font-weight:650;letter-spacing:-.03em;white-space:nowrap}
+#time{max-width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(20px,7vw,34px);font-weight:700;line-height:1;letter-spacing:-.05em}
 .track{display:flex;flex-wrap:nowrap;gap:7px;width:100%;margin-top:24px}
 .cell{flex:1 1 0;min-width:0;height:16px;overflow:hidden;border-radius:6px;background:var(--empty)}
 .progress{width:0;height:100%;border-radius:inherit;background:var(--fill);transition:width .5s linear}
 .scale{display:flex;justify-content:space-between;margin-top:9px;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--fg);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
-@media(max-width:420px){.widget{padding:14px}.track{gap:4px}.cell{height:14px}.controls{gap:6px;margin-bottom:16px}}
-.widget.compact-controls .controls{gap:4px;margin-bottom:10px}.widget.compact-controls .color-control{gap:4px;font-size:10px}.widget.compact-controls input[type=color]{width:30px;height:28px;padding:2px}.widget.compact-controls select{height:30px;padding:0 6px;font-size:11px}.widget.compact-controls .size-control input{width:112px;flex:none}.widget.tiny #date{font-size:14px}.widget.tiny #time{font-size:24px}.widget.tiny .scale,.widget.tiny .foot{font-size:9px}.widget.tiny .label{font-size:10px}
+.foot{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-top:14px;color:var(--fg);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:460px){.widget{padding:12px 12px 12px 40px}.controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin-bottom:7px}.color-control{gap:4px;font-size:11px}input[type=color]{width:30px;height:28px;padding:2px}select{width:100%;max-width:none;height:30px;padding:0 6px;font-size:11px}.top{flex-direction:column;gap:8px}.label{margin-bottom:4px}#date{font-size:19px;font-weight:700}#time{font-size:30px}.track{gap:4px;margin-top:14px}.cell{height:14px}}
+.widget.compact-controls .controls{gap:4px;margin-bottom:10px}.widget.compact-controls .color-control{gap:4px;font-size:10px}.widget.compact-controls input[type=color]{width:30px;height:28px;padding:2px}.widget.compact-controls select{height:30px;padding:0 6px;font-size:11px}.widget.narrow .controls{margin-bottom:7px}.widget.narrow .label{margin-bottom:4px}.widget.narrow #date{font-size:19px;font-weight:700}.widget.narrow #time{font-size:clamp(20px,7vw,26px)}.widget.tiny #date{font-size:17px;font-weight:700}.widget.tiny #time{font-size:24px}.widget.tiny .scale,.widget.tiny .foot{font-size:9px}.widget.tiny .label{font-size:10px}
 @media(prefers-color-scheme:dark){:root{--bg:#252622;--fg:#f1f0eb;--muted:#aaa99f;--empty:#41433d}}
 </style>
 </head>
 <body>
-<main class="widget" aria-label="세계 시간과 하루 진행 위젯">
+<div class="shell"><main class="widget" aria-label="세계 시간과 하루 진행 위젯">
+
   <div class="controls">
     <label class="color-control" for="colorPicker">색상 <input id="colorPicker" type="color" value="#72c8f4" aria-label="진행 막대 색상 선택"></label>
     <select id="zonePicker" aria-label="국가와 시간대 선택">
@@ -56,9 +58,9 @@ input[type=color]{width:38px;padding:3px;cursor:pointer}
   </div>
   <div class="top">
     <div><p class="label">오늘</p><div id="date">2026년 12월 9일 수요일</div></div>
-    <div id="time" aria-live="off">16:34:27</div>
+    <div id="time" aria-live="off">16:52:39</div>
   </div>
-  <div class="track" id="track" role="img" aria-label="하루 진행 69.1퍼센트">
+  <div class="track" id="track" role="img" aria-label="하루 진행 70.3퍼센트">
     <div class="cell"><div class="progress" id="p0" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p1" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p2" style="width: 100%;"></div></div>
@@ -67,14 +69,14 @@ input[type=color]{width:38px;padding:3px;cursor:pointer}
     <div class="cell"><div class="progress" id="p5" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p6" style="width: 100%;"></div></div>
     <div class="cell"><div class="progress" id="p7" style="width: 100%;"></div></div>
-    <div class="cell"><div class="progress" id="p8" style="width: 28.7083%;"></div></div>
+    <div class="cell"><div class="progress" id="p8" style="width: 43.875%;"></div></div>
     <div class="cell"><div class="progress" id="p9" style="width: 0%;"></div></div>
     <div class="cell"><div class="progress" id="p10" style="width: 0%;"></div></div>
     <div class="cell"><div class="progress" id="p11" style="width: 0%;"></div></div>
   </div>
   <div class="scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-  <div class="foot"><label class="size-control" for="sizePicker"><input id="sizePicker" type="range" min="240" max="560" step="10" value="560" aria-label="위젯 너비 조절"></label><span id="percent">69.1% 지남</span></div>
-</main>
+  <div class="foot"><button id="sizeToggle" type="button" aria-label="크기 조절 열기" aria-expanded="false">★</button><div class="size-popup" id="sizePopup"><input id="sizePicker" type="range" min="240" max="560" step="10" value="560" aria-label="위젯 너비 조절" style="--range-progress: 100%;"></div><span id="percent">70.3% 지남</span></div>
+</main></div>
 <script>
 const zonePicker=document.getElementById('zonePicker');
 const dateNode=document.getElementById('date');
@@ -91,7 +93,7 @@ function update(){
   const elapsedMinutes=hour*60+minute+second/60;
   document.querySelector(".widget").classList.toggle("tiny",Number(sizePicker.value)<=260);
   document.querySelector(".widget").classList.toggle("compact-controls",Number(sizePicker.value)<=360);
-  if(Number(sizePicker.value)<=310){
+  if(Number(sizePicker.value)<=380||document.querySelector(".widget").classList.contains("narrow")){
     const shortParts=new Intl.DateTimeFormat('ko-KR',{timeZone:zone,weekday:'short',year:'2-digit',month:'numeric',day:'numeric'}).formatToParts(now);
     const shortDate=Object.fromEntries(shortParts.map(p=>[p.type,p.value]));
     dateNode.textContent=String(Number(shortDate.year)%100).padStart(2,'0')+'/'+Number(shortDate.month)+'/'+Number(shortDate.day)+'('+shortDate.weekday.slice(0,1)+')';
@@ -105,13 +107,38 @@ function update(){
 }
 document.getElementById('colorPicker').addEventListener('input',event=>document.documentElement.style.setProperty('--fill',event.target.value));
 const sizePicker=document.getElementById('sizePicker');
-sizePicker.addEventListener('input',event=>{document.documentElement.style.setProperty('--widget-width',event.target.value+'px');update()});
+function setSliderProgress(){const min=Number(sizePicker.min),max=Number(sizePicker.max),value=Number(sizePicker.value);sizePicker.style.setProperty('--range-progress',((value-min)/(max-min)*100)+'%')}
+setSliderProgress();
+sizePicker.addEventListener('input',event=>{document.documentElement.style.setProperty('--widget-width',event.target.value+'px');setSliderProgress();update()});
+const sizePopup=document.getElementById('sizePopup');
+const sizeToggle=document.getElementById('sizeToggle');
+sizeToggle.addEventListener('click',()=>{const open=sizePopup.classList.toggle('open');sizeToggle.setAttribute('aria-expanded',String(open));sizeToggle.setAttribute('aria-label',open?'크기 조절 닫기':'크기 조절 열기')});
 zonePicker.addEventListener('change',update);
+const widgetNode=document.querySelector(".widget");
+const resizeObserver=new ResizeObserver(entries=>{const narrow=entries[0].contentRect.width<=380;const changed=widgetNode.classList.contains("narrow")!==narrow;widgetNode.classList.toggle("narrow",narrow);if(changed)update()});
+resizeObserver.observe(widgetNode);
 update();
 setInterval(update,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
 window.addEventListener('focus',update);
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
